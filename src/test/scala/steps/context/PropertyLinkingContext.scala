@@ -16,10 +16,10 @@
 
 package steps.context
 
-import models.RegisterRatepayerResponse
+import models.*
 
 final case class PropertyLinkingContext(
   var status: Int = 0,
-  var responseBody: Option[RegisterRatepayerResponse] = None,
+  var responseBody: Option[GenericResponse] = None,
   var headers: Map[String, String] = Map.empty
 )

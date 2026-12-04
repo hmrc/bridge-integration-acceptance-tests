@@ -17,7 +17,7 @@
 package steps.helpers
 
 import builders.PropertyLinkingRequestBuilder
-import models.RegisterRatepayerResponse
+import models.GenericResponse
 import org.scalatest.matchers.should.Matchers
 import play.api.libs.json.JsValue
 import play.api.libs.ws.JsonBodyReadables.readableAsJson
@@ -41,9 +41,9 @@ trait PropertyLinkingStepHelper { this: Matchers =>
 
   def theResponseShouldContainTheFollowingDetails(
     context: PropertyLinkingContext,
-    expectedResponse: RegisterRatepayerResponse
+    expectedResponse: GenericResponse
   ): Unit =
-    val actualResponseBody: Option[RegisterRatepayerResponse] = context.responseBody
+    val actualResponseBody: Option[GenericResponse] = context.responseBody
 
     context.status shouldBe 200
     // actualResponseBody shouldBe Some(expectedResponse)

@@ -20,6 +20,6 @@ import models.*
 
 final case class PropertyAssessmentJobContext(
   var status: Int = 0,
-  var responseBody: Option[RegisterRatepayerResponse] = None,
+  var responseBody: Option[GenericResponse] = None,
   var headers: Map[String, String] = Map.empty
 )
