@@ -16,10 +16,13 @@
 
 package builders
 
-import models.search.PostcodeSearchRequest
 import client.WsClient
+import models.search.PostcodeSearchRequest
 import play.api.libs.ws.StandaloneWSResponse
 import utils.BaseRequests
+
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 
 object SearchPostcodeListRequestBuilder extends BaseRequests {
 
@@ -27,12 +30,14 @@ object SearchPostcodeListRequestBuilder extends BaseRequests {
     credId: String,
     request: PostcodeSearchRequest
   ): StandaloneWSResponse = {
+
     val bearerToken = createBearerToken(credId = credId)
-    val queryParams = Seq(
+
+    val queryParams: Seq[(String, String)] = Seq(
       Some("postcode" -> request.postcode),
       Some("listType" -> request.listType),
-      request.page.map("page" -> _),
-      request.page_size.map("page_size" -> _),
+      request.page.map(value => "page" -> value.toString),
+      request.page_size.map(value => "page_size" -> value.toString),
       request.propertyName.map("propertyName" -> _),
       request.street.map("street" -> _),
       request.town.map("town" -> _),
@@ -44,15 +49,23 @@ object SearchPostcodeListRequestBuilder extends BaseRequests {
       request.propertyUse.map("propertyUse" -> _)
     ).flatten
 
-    val queryString = queryParams.map { case (k, v) => s"$k=$v" }.mkString("&")
-    val baseUri     = s"$bridgeIntegrationUrl/search?$queryString"
-    println(s"service level bearer token *********************************$bearerToken")
-    val headers     = Map(
+    val queryString = queryParams
+      .map { case (key, value) =>
+        s"${encode(key)}=${encode(value)}"
+      }
+      .mkString("&")
+
+    val uri = s"$bridgeIntegrationUrl/search?$queryString"
+
+    val headers = Map(
       "Authorization" -> s"Bearer $bearerToken",
       "Content-Type"  -> "application/json",
       "Accept"        -> "application/vnd.hmrc.1.0+json"
     )
-    WsClient.get(baseUri, headers = headers)
+
+    WsClient.get(uri, headers = headers)
   }
 
+  private def encode(value: String): String =
+    URLEncoder.encode(value, StandardCharsets.UTF_8)
 }

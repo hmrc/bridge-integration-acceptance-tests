@@ -92,3 +92,8 @@ case class ReceivingMetadata(
 
 object ReceivingMetadata:
   implicit val format: OFormat[ReceivingMetadata] = Json.format[ReceivingMetadata]
+
+case class GenericResponse(message: String)
+
+object GenericResponse:
+  implicit val format: OFormat[GenericResponse] = Json.format
