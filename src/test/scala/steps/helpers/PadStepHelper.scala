@@ -27,8 +27,8 @@ import steps.context.{DashboardContext, PadContext}
 trait PadStepHelper { this: Matchers =>
 
   def getPadDetails(
-                     context: PadContext,
-                     credId: String
+    context: PadContext,
+    credId: String
   ): Unit = {
     val response: StandaloneWSResponse = PadRequestBuilder.getPadData(credId)
 

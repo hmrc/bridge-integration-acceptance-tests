@@ -25,14 +25,14 @@ object PadRequestBuilder extends BaseRequests {
 
   def getPadData(credId: String): StandaloneWSResponse = {
     val bearerToken = createBearerToken(credId = credId)
-    val baseUri = s"$bridgeIntegrationUrl/pads/08767223-B323-41BF-B602-58CDE343FFBE/CVW"
+    val baseUri     = s"$bridgeIntegrationUrl/pads/08767223-B323-41BF-B602-58CDE343FFBE/CVW"
 
     println(s"service level bearer token ********************************* $bearerToken")
 
     val headers = Map(
       "Authorization" -> s"Bearer $bearerToken",
-      "Content-Type" -> "application/json",
-      "Accept" -> "application/vnd.hmrc.1.0+json"
+      "Content-Type"  -> "application/json",
+      "Accept"        -> "application/vnd.hmrc.1.0+json"
     )
     WsClient.get(baseUri, headers = headers)
   }

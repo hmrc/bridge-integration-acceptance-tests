@@ -36,12 +36,11 @@ class PadFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with Match
   Feature("PAD API Test") {
 
     Scenario("Retrieve Pad Response") { context =>
-      val personForeignId                           = "123456789567"
+      val personForeignId           = "123456789567"
       When(s"the get request is sent to the Pad api with $personForeignId")
       getPadDetails(context, personForeignId)
       Then("the response should contain the following details")
-      val expectedResponse: JsValue = Json.parse(
-  """
+      val expectedResponse: JsValue = Json.parse("""
     |[
 
     |]
