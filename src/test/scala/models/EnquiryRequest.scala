@@ -1,15 +1,15 @@
 /*
  * Copyright 2026 HM Revenue & Customs
  *
- * Licensed under the Apache License,Version 2.0 (the "License");
+ * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
  *     http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing,software
+ * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,either express or implied.
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
@@ -76,7 +76,7 @@ object EnquiryRequest {
     email: String
   ): JsObject =
     Json.obj(
-      "communications"   -> communications(firstName,lastName,email),
+      "communications"   -> communications(firstName, lastName, email),
       "customerCapacity" -> taxPayerCapacity,
       "taxPayerCapacity" -> taxPayerCapacity
     )
@@ -103,7 +103,7 @@ object EnquiryRequest {
     email: String
   ): JsObject =
     Json.obj(
-      "person"       -> person(firstName,lastName,email),
+      "person"       -> person(firstName, lastName, email),
       "relationship" -> relationship
     )
 
@@ -187,7 +187,7 @@ object EnquiryRequest {
       "submissionId"    -> submissionId,
       "submission_date" -> "20261012T000000Z",
       "files"           -> files,
-      "product"         -> product(firstName,lastName,email),
+      "product"         -> product(firstName, lastName, email),
       "premises"        -> premises,
       "proposition"     -> propositions
     )

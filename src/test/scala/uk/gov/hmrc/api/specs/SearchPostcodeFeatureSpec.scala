@@ -91,8 +91,8 @@ class SearchPostcodeFeatureSpec
               )
             ),
             CollectionAuthority(
-              Some("W07000065"),
-              Some("Ceredigion")
+              Some("W07000068"),
+              Some("Cardiff")
             ),
             None,
             None

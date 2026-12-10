@@ -56,13 +56,13 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                     ),
                     Some(
                       Country(
-                        Some("W92000004"),
-                        Some("England")
+                        Some("W92000005"),
+                        Some("Wales")
                       )
                     ),
                     CollectionAuthority(
-                      Some("W07000065"),
-                      Some("Ceredigion")
+                      Some("W07000068"),
+                      Some("Cardiff")
                     ),
                     Some(
                       InforcementPeriod(
@@ -166,13 +166,13 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                     ),
                     Some(
                       Country(
-                        Some("W92000004"),
-                        Some("England")
+                        Some("W92000005"),
+                        Some("Wales")
                       )
                     ),
                     CollectionAuthority(
-                      Some("W07000065"),
-                      Some("Ceredigion")
+                      Some("W07000068"),
+                      Some("Cardiff")
                     ),
                     Some(
                       InforcementPeriod(
@@ -205,7 +205,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                     Some(
                       Use(
                         Some("Mixed use properties only"),
-                        Some("Y"),
+                        None,
                         Some("N")
                       )
                     ),
@@ -231,7 +231,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                         Some("1"),
                         Some("1"),
                         Some("E"),
-                        Some("Y"),
+                        None,
                         None
                       )
                     ),
