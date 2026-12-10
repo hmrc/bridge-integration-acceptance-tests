@@ -86,8 +86,8 @@ class SearchPostcodeFeatureSpec
             ),
             Some(
               Country(
-                Some("W92000005"),
-                Some("Wales")
+                Some("W92000004"),
+                Some("England")
               )
             ),
             CollectionAuthority(
