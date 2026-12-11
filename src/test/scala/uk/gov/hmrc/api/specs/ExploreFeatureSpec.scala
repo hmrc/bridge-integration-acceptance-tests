@@ -61,8 +61,8 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       )
                     ),
                     CollectionAuthority(
-                      Some("W07000065"),
-                      Some("Ceredigion")
+                      Some("W07000068"),
+                      Some("Cardiff")
                     ),
                     Some(
                       InforcementPeriod(
@@ -74,7 +74,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       ListAdministration(
                         Some("20261110T135207Z"),
                         Some("20261110T135207Z"),
-                        Some("1051")
+                        None
                       )
                     )
                   ),
@@ -103,7 +103,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       Some("D"),
                       Some(
                         Method(
-                          Some("V07000032"),
+                          None,
                           None
                         )
                       ),
@@ -121,7 +121,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                         Some("1"),
                         Some("1"),
                         Some("R"),
-                        Some("Not Transitionally"),
+                        Some("N"),
                         None
                       )
                     ),
@@ -137,7 +137,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                             Some("B60A1694-88DD-4B88-B4C1-8A871D37DB4F")
                           )
                         ),
-                        Some("273996000003"),
+                        None,
                         Some(
                           Address(
                             Some("3, Apartment 125 Block B, Cardiff, CF10 1EP"),
@@ -171,8 +171,8 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       )
                     ),
                     CollectionAuthority(
-                      Some("W07000065"),
-                      Some("Ceredigion")
+                      Some("W07000068"),
+                      Some("Cardiff")
                     ),
                     Some(
                       InforcementPeriod(
@@ -184,7 +184,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       ListAdministration(
                         Some("20261110T135207Z"),
                         Some("20261110T135207Z"),
-                        Some("1051")
+                        None
                       )
                     )
                   ),
@@ -205,7 +205,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                     Some(
                       Use(
                         Some("Mixed use properties only"),
-                        Some("C"),
+                        None,
                         Some("N")
                       )
                     ),
@@ -213,7 +213,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                       Some("E"),
                       Some(
                         Method(
-                          Some("V07000032"),
+                          None,
                           None
                         )
                       ),
@@ -231,7 +231,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                         Some("1"),
                         Some("1"),
                         Some("E"),
-                        Some("Transitionally Certified"),
+                        None,
                         None
                       )
                     ),
@@ -247,7 +247,7 @@ class ExploreFeatureSpec extends FixtureAnyFeatureSpec with GivenWhenThen with M
                             Some("B60A1694-88DD-4B88-B4C1-8A871D37DB4F")
                           )
                         ),
-                        Some("273996000003"),
+                        None,
                         Some(
                           Address(
                             Some("3, Apartment 125 Block B, Cardiff, CF10 1EP"),

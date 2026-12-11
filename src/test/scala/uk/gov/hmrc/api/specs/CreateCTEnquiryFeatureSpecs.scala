@@ -37,103 +37,183 @@ class CreateCTEnquiryFeatureSpecs
     finally ()
   }
 
+  private val personForeignId = "123456789567"
+
+  private val expectedResponse =
+    PostEnquiryResponse(
+      message = "Job successfully submitted"
+    )
+
   Feature("POST CT Enquiry API Test") {
+
     Scenario("J10 General Enquiry POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_10)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_10
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
+
     Scenario("J09 ChangesToTheLocalArea AffectedMyProperty POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_09)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_09
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J08 CT to NDR Change for Business use POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_08)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_08
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
+
     Scenario("J07 NDR to CT Change for Domestic purpose POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_07)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_07
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
+
     Scenario("J06 Split the property into one or more property POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_06)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_06
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J05 Property Merged POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the dashboard api with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_05)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_05
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J04 Demolished / Uninhabitable POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the dashboard api with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_04)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_04
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J03 Band Change in Last 6 Months POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the dashboard api with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_03)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_03
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J02 6 Months & Received NOA (Yes/No) POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the dashboard api with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_02)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_02
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
 
     Scenario("J01 CT Payer < 6 Months POST Enquiry") { context =>
-      val personForeignId                       = "123456789567"
-      When(s"the get request is sent to the Enquiry endpoint with $personForeignId")
-      createCTEnquiry(context, personForeignId, EnquiryJobName.JOB_01)
-      Then("the response should contain the following details")
-      val expectedResponse: PostEnquiryResponse =
-        PostEnquiryResponse(message = "Job successfully submitted")
-      theResponseShouldContainTheFollowingDetails(context, expectedResponse)
+      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
+
+      createCTEnquiry(
+        context,
+        personForeignId,
+        EnquiryJobName.JOB_01
+      )
+
+      Then("the response should confirm the job was successfully submitted")
+
+      theResponseShouldContainTheFollowingDetails(
+        context,
+        expectedResponse
+      )
     }
   }
-
 }

@@ -86,13 +86,13 @@ class SearchPostcodeFeatureSpec
             ),
             Some(
               Country(
-                Some("W92000005"),
-                Some("Wales")
+                Some("W92000004"),
+                Some("England")
               )
             ),
             CollectionAuthority(
-              Some("W07000065"),
-              Some("Ceredigion")
+              Some("W07000068"),
+              Some("Cardiff")
             ),
             None,
             None

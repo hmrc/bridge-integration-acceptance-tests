@@ -16,12 +16,12 @@
 
 package models
 
-import play.api.libs.json.{JsArray, JsObject, JsValue, Json}
+import play.api.libs.json.{JsArray, JsNull, JsObject, JsValue, Json}
 
 object EnquiryRequest {
 
   private val contactAddress =
-    "FLAT 1, 22 ST MARY STREET, CATHAYS, CARDIFF, CF10 1AA"
+    "FLAT 1,22 ST MARY STREET,CATHAYS,CARDIFF,CF10 1AA"
 
   private val firstDocumentPointer =
     "https://bstiazstdevfileupload.blob.core.windows.net/bridgefiles/SharePoint API Documents V03 1.pdf"
@@ -62,7 +62,11 @@ object EnquiryRequest {
       "taxPayerLastName"          -> lastName,
       "taxPayerEmail"             -> email,
       "taxPayerTelephoneNumber"   -> "07700144456",
-      "taxPayerContactPreference" -> "EMAIL",
+      "taxPayerContactPreference" -> Json.obj(
+        "email" -> true,
+        "phone" -> false,
+        "post"  -> false
+      ),
       "taxPayerContactAddress"    -> contactAddress
     )
 
@@ -107,27 +111,29 @@ object EnquiryRequest {
     Json.arr(
       Json.obj(
         "node"       -> "test",
-        "mime_type"  -> "application/pdf",
+        "mime_type"  -> "image/pdf",
         "label"      -> "RYCTB Uploaded Document",
         "is_pointer" -> true,
         "pointer"    -> firstDocumentPointer,
-        "data"       -> "test"
+        "data"       -> JsNull
       )
     )
 
   private val multipleFiles: JsArray =
     Json.arr(
       Json.obj(
-        "node"       -> JsValueStatic.Null,
-        "mime_type"  -> "application/pdf",
+        "node"       ->
+          "/job/compartments/products/@idx=1.2.1/items/@idx=1.2.1.1/data/capacity/code",
+        "mime_type"  -> "image/pdf",
         "label"      -> "RYCTB Uploaded Document",
         "is_pointer" -> true,
         "pointer"    -> firstDocumentPointer,
         "data"       -> JsValueStatic.Null
       ),
       Json.obj(
-        "node"       -> JsValueStatic.Null,
-        "mime_type"  -> "application/pdf",
+        "node"       ->
+          "job.compartments.products[2].data.manifestations",
+        "mime_type"  -> "image/pdf",
         "label"      -> "RYCTB Uploaded Document",
         "is_pointer" -> true,
         "pointer"    -> secondDocumentPointer,
@@ -195,18 +201,18 @@ object EnquiryRequest {
       email = "Grace.Mitchell@test.com",
       premises = premises(
         reference = "J10",
-        text = """{"Question": "What has changed?", "Answer": "Another Reason"}""",
+        text = """{"question":"What has changed?","answer":"Another Reason"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "What has changed?", "Answer": "Several nearby properties have changed use, resulting in a different mix of residential and commercial activity within the area."}"""
+              """{"question":"What has changed?","answer":"Several nearby properties have changed use,resulting in a different mix of residential and commercial activity within the area."}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "",
-            text = ""
+            reference = "I01",
+            text = "{\"question\":\"When did you first become the taxpayer of the property\",\"answer\":\"02/08/2026\"}"
           )
         )
       ),
@@ -214,7 +220,7 @@ object EnquiryRequest {
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When did this change happen?", "Answer": "20261001T000000Z"}"""
+            """{"question":"When did this change happen?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -230,26 +236,21 @@ object EnquiryRequest {
       premises = premises(
         reference = "J09",
         text =
-          """{"Question":"What has changed?","Answer":"There have been changes to the local area that have affected my property"}""",
+          """{"question":"What has changed?","answer":"There have been changes to the local area that have affected my property"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question":"What permanent changes have taken place in your local area?","Answer":"A new residential housing development has been constructed in the local area, increasing the number of homes and changing the character of the neighbourhood."}"""
+              """{"question":"What permanent changes have taken place in your local area?","answer":"A new residential housing development has been constructed in the local area,increasing the number of homes and changing the character of the neighbourhood."}"""
           )
         ),
-        information = Seq(
-          uniqueStatutoryRef(
-            reference = "",
-            text = ""
-          )
-        )
+        information = Seq.empty
       ),
       propositions = Seq(
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question":"When did these permanent changes take place?","Answer":"20261001T000000Z"}"""
+            """{"question":"When did these permanent changes take place?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -265,19 +266,19 @@ object EnquiryRequest {
       premises = premises(
         reference = "J08",
         text =
-          """{"Question": "How has the use of the property changed?", "Answer": "The property is now used as a business"}""",
+          """{"question":"How has the use of the property changed?","answer":"The property is now used as a business"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Which parts of your home are being used for business?", "Answer": "One bedroom on the first floor is used as a home office for administrative work and remote working activities. The remainder of the property is used for residential purposes."}"""
+              """{"question":"Which parts of your home are being used for business?","answer":"One bedroom on the first floor is used as a home office for administrative work and remote working activities. The remainder of the property is used for residential purposes."}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "I11",
+            reference = "I08",
             text =
-              """{"Question": "Has the address of your home changed? ", "Answer": "Yes. The original property was divided into separate residential units and each unit has been allocated its own address."}"""
+              """{"question":"Has the address of your home changed? ","answer":"Yes. The original property was divided into separate residential units and each unit has been allocated its own address."}"""
           )
         )
       ),
@@ -285,7 +286,7 @@ object EnquiryRequest {
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When did all or part of your property become your home?", "Answer": "20261001T000000Z"}"""
+            """{"question":"When did all or part of your property become your home?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -301,19 +302,19 @@ object EnquiryRequest {
       premises = premises(
         reference = "J07",
         text =
-          """{"Question": "How has the use of the property changed?", "Answer": "Part or all of the property is now used as a home"}""",
+          """{"question":"How has the use of the property changed?","answer":"Part or all of the property is now used as a home"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Which parts of your property are now used as a home?", "Answer": "The ground floor and first floor of the property are used as living accommodation, including the kitchen, living room, bedrooms, and bathrooms."}"""
+              """{"question":"Which parts of your property are now used as a home?","answer":"The ground floor and first floor of the property are used as living accommodation,including the kitchen,living room,bedrooms,and bathrooms."}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "I11",
+            reference = "I07",
             text =
-              """{"Question": "Has the address of your home changed? ", "Answer": "Yes. The original property was divided into separate residential units and new addresses were assigned to each dwelling.."}"""
+              """{"question":"Has the address of your home changed? ","answer":"Yes. The original property was divided into separate residential units and new addresses were assigned to each dwelling.."}"""
           )
         )
       ),
@@ -321,7 +322,7 @@ object EnquiryRequest {
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When did all or part of your property become your home?", "Answer": "20261001T000000Z"}"""
+            """{"question":"When did all or part of your property become your home?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -337,19 +338,19 @@ object EnquiryRequest {
       premises = premises(
         reference = "J06",
         text =
-          """{"Question": "How has the property been split or merged?", "Answer": "The property has been split into two or more separate properties to make smaller properties"}""",
+          """{"question":"How has the property been split or merged?","answer":"The property has been split into two or more separate properties to make smaller properties"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "How has your home been split?", "Answer": "The property was converted from a single-family house into two self-contained flats. Separate kitchens, bathrooms, and living areas were created, with each flat having its own independent access."}"""
+              """{"question":"How has your home been split?","answer":"The property was converted from a single-family house into two self-contained flats. Separate kitchens,bathrooms,and living areas were created,with each flat having its own independent access."}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "I11",
+            reference = "I06",
             text =
-              """{"Question": "Has the address of your home changed? ", "Answer": "Yes. The property address was updated following the completion of building works and has been assigned a new official address by the local authority."}"""
+              """{"question":"Has the address of your home changed? ","answer":"Yes. The property address was updated following the completion of building works and has been assigned a new official address by the local authority."}"""
           )
         )
       ),
@@ -357,7 +358,7 @@ object EnquiryRequest {
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When was the work to split your home completed?", "Answer": "20261001T000000Z"}"""
+            """{"question":"When was the work to split your home completed?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -373,19 +374,19 @@ object EnquiryRequest {
       premises = premises(
         reference = "J05",
         text =
-          """{"Question": "How has the property been split or merged?", "Answer": "The property has been split into two or more separate properties to make smaller properties"}""",
+          """{"question":"How has the property been split or merged?","answer":"The property has been split into two or more separate properties to make smaller properties"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "How have your properties been merged?", "Answer": "Two adjoining residential properties have been merged into a single dwelling. Internal walls were removed, doorways were created between the properties, and utility services were combined to form one larger residential property"}"""
+              """{"question":"How have your properties been merged?","answer":"Two adjoining residential properties have been merged into a single dwelling. Internal walls were removed,doorways were created between the properties,and utility services were combined to form one larger residential property"}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "I11",
+            reference = "I05",
             text =
-              """{"Question": "Has the address of your home changed? ", "Answer": "Yes. The property address was updated following the completion of building works and has been assigned a new official address by the local authority."}"""
+              """{"question":"Has the address of your home changed? ","answer":"Yes. The property address was updated following the completion of building works and has been assigned a new official address by the local authority."}"""
           )
         )
       ),
@@ -393,7 +394,7 @@ object EnquiryRequest {
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When was the work to split your home completed?", "Answer": "20261001T000000Z"}"""
+            """{"question":"When was the work to split your home completed?","answer":"20261001T000000Z"}"""
           )
         )
       )
@@ -409,52 +410,47 @@ object EnquiryRequest {
       premises = premises(
         reference = "J04",
         text =
-          """{"Question": "What has changed?", "Answer": "My property has been demolished, is derelict or is undergoing significant renovation and repairs and cannot be lived in"}""",
+          """{"question":"What has changed?","answer":"My property has been demolished,is derelict or is undergoing significant renovation and repairs and cannot be lived in"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S02",
             text =
-              """{"Question": "Choose which applies to your property:?", "Answer": "My property is derelict or in a state of disrepair and cannot be lived in"}"""
+              """{"question":"Choose which applies to your property:?","answer":"My property is derelict or in a state of disrepair and cannot be lived in"}"""
           ),
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Select the reason why the property is unhabitable?", "Answer": "Other (Not Fire Damage or Flood Damage)"}"""
+              """{"question":"Select the reason why the property is unhabitable?","answer":"Other (Not Fire Damage or Flood Damage)"}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
             reference = "I06",
             text =
-              """{"Question": "When did the property become derelict or could not be lived in?", "Answer": "20250501T000000Z"}"""
+              """{"question":"When did the property become derelict or could not be lived in?","answer":"20250501T000000Z"}"""
           ),
           uniqueStatutoryRef(
             reference = "I01",
-            text = """{"Question": "When was the property last occupied?", "Answer": "20250701T000000Z"}"""
+            text = """{"question":"When was the property last occupied?","answer":"20250701T000000Z"}"""
           ),
           uniqueStatutoryRef(
             reference = "I07",
             text =
-              """{"Question": "What do you plan to do with the property?", "Answer": "I plan to carry out the necessary repairs and improvements to make the property habitable and then use it as my main residence."}"""
+              """{"question":"What do you plan to do with the property?","answer":"I plan to carry out the necessary repairs and improvements to make the property habitable and then use it as my main residence."}"""
           ),
           uniqueStatutoryRef(
             reference = "I08",
             text =
-              """{"Question": "What do you need to do to make the property habitable?", "Answer": "The property requires extensive repairs, including roof replacement, electrical rewiring, plumbing repairs, and installation of a heating system."}"""
+              """{"question":"What do you need to do to make the property habitable?","answer":"The property requires extensive repairs,including roof replacement,electrical rewiring,plumbing repairs,and installation of a heating system."}"""
           ),
           uniqueStatutoryRef(
             reference = "I09",
             text =
-              """{"Question": "Have you made an planning applications for the property?", "Answer": "Yes. Planning permission has been approved for renovation and improvement works to the property."}"""
+              """{"question":"Have you made an planning applications for the property?","answer":"Yes. Planning permission has been approved for renovation and improvement works to the property."}"""
           )
         )
       ),
-      propositions = Seq(
-        proposition(
-          reference = "",
-          alterations = Seq.empty
-        )
-      )
+      propositions = Seq.empty
     )
 
   val JOB_03: JsValue =
@@ -467,18 +463,18 @@ object EnquiryRequest {
       premises = premises(
         reference = "J03",
         text =
-          """{"Question": "Have you received a Notice of Alteration(NoA) within the last six months?", "Answer": "Yes"}""",
+          """{"question":"Have you received a Notice of Alteration(NoA) within the last six months?","answer":"Yes"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Tell us why you think the Council Tax band is wrong?", "Answer": "I have received a recent band change letter, and i think my neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
+              """{"question":"Tell us why you think the Council Tax band is wrong?","answer":"I have received a recent band change letter,and i think my neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
             reference = "I04",
-            text = """{"Question": "What date is on the Notice of Alteration?", "Answer": "20260729T000000Z"}"""
+            text = """{"question":"What date is on the Notice of Alteration?","answer":"20260729T000000Z"}"""
           )
         )
       ),
@@ -486,7 +482,7 @@ object EnquiryRequest {
         proposition(
           reference = "P01",
           alterations = Seq(
-            """{"Question": "What do you think your property's Council Tax band should be?", "Answer": "Band C"}"""
+            """{"question":"What do you think your property's Council Tax band should be?","answer":"Band C"}"""
           )
         )
       )
@@ -502,31 +498,22 @@ object EnquiryRequest {
       premises = premises(
         reference = "J02",
         text =
-          """{"Question": "Have you received a Notice of Alteration(NoA) within the last six months?", "Answer": "No"}""",
+          """{"question":"Have you received a Notice of Alteration(NoA) within the last six months?","answer":"No"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Tell us why you think the Council Tax band is wrong?", "Answer": "Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
+              """{"question":"Tell us why you think the Council Tax band is wrong?","answer":"Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
           )
         ),
-        information = Seq(
-          uniqueStatutoryRef(
-            reference = "",
-            text = ""
-          )
-        )
+        information = Seq.empty
       ),
       propositions = Seq(
         proposition(
           reference = "P01",
           alterations = Seq(
-            """{"Question": "What do you think your property's Council Tax band should be?", "Answer": "Band B"}"""
+            """{"question":"What do you think your property's Council Tax band should be?","answer":"Band B"}"""
           )
-        ),
-        proposition(
-          reference = "",
-          alterations = Seq.empty
         )
       )
     )
@@ -539,20 +526,20 @@ object EnquiryRequest {
       lastName = "Smith",
       email = "john.smith@test.com",
       premises = premises(
-        reference = "JH1",
+        reference = "J01",
         text =
-          """{"Question": "How long have you been responsible for paying Council Tax on the property?", "Answer": "Less than six months"}""",
+          """{"question":"How long have you been responsible for paying Council Tax on the property?","answer":"Less than six months"}""",
         statements = Seq(
           uniqueStatutoryRef(
             reference = "S01",
             text =
-              """{"Question": "Tell us why you think the Council Tax band is wrong?", "Answer": "Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
+              """{"question":"Tell us why you think the Council Tax band is wrong?","answer":"Similar neighbouring properties of the same size and type are in a lower Council Tax Band"}"""
           )
         ),
         information = Seq(
           uniqueStatutoryRef(
-            reference = "",
-            text = ""
+            reference = "I01",
+            text = "{\"question\":\"When did you first become the taxpayer of the property\",\"answer\":\"02/08/2026\"}"
           )
         )
       ),
@@ -560,13 +547,13 @@ object EnquiryRequest {
         proposition(
           reference = "P01",
           alterations = Seq(
-            """{"Question": "What do you think your property's Council Tax band should be?", "Answer": "Band C"}"""
+            """{"question":"What do you think your property's Council Tax band should be?","answer":"Band C"}"""
           )
         ),
         proposition(
           reference = "P02",
           alterations = Seq(
-            """{"Question": "When did you become responsible for paying Council Tax for your home?", "Answer": "20260701T000000Z"}"""
+            """{"question":"When did you become responsible for paying Council Tax for your home?","answer":"20260701T000000Z"}"""
           )
         )
       )
