@@ -110,23 +110,23 @@ object EnquiryRequest {
   private val singleFile: JsArray =
     Json.arr(
       Json.obj(
-        "node" ->
+        "node"         ->
           "/job/compartments/products/@idx=1.2.1/items/@idx=1.2.1.1/data/capacity/code",
-        "mime_type" -> "image/pdf",
-        "label" -> "RYCTB Uploaded Document",
-        "is_pointer" -> true,
-        "pointer" -> firstDocumentPointer,
-        "data" -> JsNull,
+        "mime_type"    -> "image/pdf",
+        "label"        -> "RYCTB Uploaded Document",
+        "is_pointer"   -> true,
+        "pointer"      -> firstDocumentPointer,
+        "data"         -> JsNull,
         "fileTransfer" -> Json.obj(
           "recipientOrSender" -> "SRN123",
-          "name" -> "first-document.pdf",
-          "location" -> "object-store-location-1",
-          "checksum" -> Json.obj(
+          "name"              -> "first-document.pdf",
+          "location"          -> "object-store-location-1",
+          "checksum"          -> Json.obj(
             "algorithm" -> "SHA-256",
-            "value" -> "first-document-checksum"
+            "value"     -> "first-document-checksum"
           ),
-          "size" -> 1024,
-          "properties" -> Json.arr()
+          "size"              -> 1024,
+          "properties"        -> Json.arr()
         )
       )
     )
@@ -134,43 +134,43 @@ object EnquiryRequest {
   private val multipleFiles: JsArray =
     Json.arr(
       Json.obj(
-        "node" ->
+        "node"         ->
           "/job/compartments/products/@idx=1.2.1/items/@idx=1.2.1.1/data/capacity/code",
-        "mime_type" -> "image/pdf",
-        "label" -> "RYCTB Uploaded Document",
-        "is_pointer" -> true,
-        "pointer" -> firstDocumentPointer,
-        "data" -> JsNull,
+        "mime_type"    -> "image/pdf",
+        "label"        -> "RYCTB Uploaded Document",
+        "is_pointer"   -> true,
+        "pointer"      -> firstDocumentPointer,
+        "data"         -> JsNull,
         "fileTransfer" -> Json.obj(
           "recipientOrSender" -> "SRN123",
-          "name" -> "first-document.pdf",
-          "location" -> "object-store-location-1",
-          "checksum" -> Json.obj(
+          "name"              -> "first-document.pdf",
+          "location"          -> "object-store-location-1",
+          "checksum"          -> Json.obj(
             "algorithm" -> "SHA-256",
-            "value" -> "first-document-checksum"
+            "value"     -> "first-document-checksum"
           ),
-          "size" -> 1024,
-          "properties" -> Json.arr()
+          "size"              -> 1024,
+          "properties"        -> Json.arr()
         )
       ),
       Json.obj(
-        "node" ->
+        "node"         ->
           "job.compartments.products[2].data.manifestations",
-        "mime_type" -> "image/pdf",
-        "label" -> "RYCTB Uploaded Document",
-        "is_pointer" -> true,
-        "pointer" -> secondDocumentPointer,
-        "data" -> JsNull,
+        "mime_type"    -> "image/pdf",
+        "label"        -> "RYCTB Uploaded Document",
+        "is_pointer"   -> true,
+        "pointer"      -> secondDocumentPointer,
+        "data"         -> JsNull,
         "fileTransfer" -> Json.obj(
           "recipientOrSender" -> "SRN123",
-          "name" -> "second-document.pdf",
-          "location" -> "object-store-location-2",
-          "checksum" -> Json.obj(
+          "name"              -> "second-document.pdf",
+          "location"          -> "object-store-location-2",
+          "checksum"          -> Json.obj(
             "algorithm" -> "SHA-256",
-            "value" -> "second-document-checksum"
+            "value"     -> "second-document-checksum"
           ),
-          "size" -> 2048,
-          "properties" -> Json.arr()
+          "size"              -> 2048,
+          "properties"        -> Json.arr()
         )
       )
     )
