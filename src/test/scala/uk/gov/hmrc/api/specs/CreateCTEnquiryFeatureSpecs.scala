@@ -24,7 +24,7 @@ import steps.context.EnquiryContext
 import steps.helpers.CreateCTEnquiryStepHelper
 
 class CreateCTEnquiryFeatureSpecs
-    extends FixtureAnyFeatureSpec
+  extends FixtureAnyFeatureSpec
     with GivenWhenThen
     with Matchers
     with CreateCTEnquiryStepHelper {
