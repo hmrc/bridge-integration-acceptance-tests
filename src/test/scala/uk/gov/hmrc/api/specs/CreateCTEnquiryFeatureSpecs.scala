@@ -44,175 +44,197 @@ class CreateCTEnquiryFeatureSpecs
       message = "Job successfully submitted"
     )
 
-  Feature("POST CT Enquiry API Test") {
+  private def submitEnquiry(
+    context: EnquiryContext,
+    journey: EnquiryJobName,
+    isRepresentative: Boolean = false
+  ): Unit = {
+
+    val submissionType =
+      if (isRepresentative) "representative"
+      else "taxpayer"
+
+    When(
+      s"the $submissionType POST request is sent to the Enquiry endpoint " +
+        s"with personForeignId=$personForeignId"
+    )
+
+    createCTEnquiry(
+      context,
+      personForeignId,
+      journey
+    )
+
+    Then(
+      "the response should confirm the job was successfully submitted"
+    )
+
+    theResponseShouldContainTheFollowingDetails(
+      context,
+      expectedResponse
+    )
+  }
+
+  // =========================================================
+  // TAXPAYER-ONLY ENQUIRIES
+  // =========================================================
+
+  Feature("POST CT Enquiry API - Taxpayer Submissions") {
 
     Scenario("J10 General Enquiry POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_10
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J09 ChangesToTheLocalArea AffectedMyProperty POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_09
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J08 CT to NDR Change for Business use POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_08
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J07 NDR to CT Change for Domestic purpose POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_07
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J06 Split the property into one or more property POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_06
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J05 Property Merged POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_05
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J04 Demolished / Uninhabitable POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_04
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J03 Band Change in Last 6 Months POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_03
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J02 6 Months & Received NOA (Yes/No) POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_02
-      )
-
-      Then("the response should confirm the job was successfully submitted")
-
-      theResponseShouldContainTheFollowingDetails(
-        context,
-        expectedResponse
       )
     }
 
     Scenario("J01 CT Payer < 6 Months POST Enquiry") { context =>
-      When(s"the POST request is sent to the Enquiry endpoint with $personForeignId")
-
-      createCTEnquiry(
+      submitEnquiry(
         context,
-        personForeignId,
         EnquiryJobName.JOB_01
       )
+    }
+  }
 
-      Then("the response should confirm the job was successfully submitted")
+  // =========================================================
+  // REPRESENTATIVE ENQUIRIES
+  // =========================================================
 
-      theResponseShouldContainTheFollowingDetails(
+  Feature("POST CT Enquiry API - Representative Submissions") {
+
+    Scenario("J10 General Enquiry POST Enquiry with Representative") { context =>
+      submitEnquiry(
         context,
-        expectedResponse
+        EnquiryJobName.JOB_10_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J09 ChangesToTheLocalArea POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_09_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J08 CT to NDR Change POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_08_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J07 NDR to CT Change POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_07_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J06 Property Split POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_06_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J05 Property Merged POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_05_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J04 Demolished / Uninhabitable POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_04_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J03 Band Change POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_03_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J02 Notice of Alteration POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_02_REP,
+        isRepresentative = true
+      )
+    }
+
+    Scenario("J01 CT Payer Under 6 Months POST Enquiry with Representative") { context =>
+      submitEnquiry(
+        context,
+        EnquiryJobName.JOB_01_REP,
+        isRepresentative = true
       )
     }
   }
