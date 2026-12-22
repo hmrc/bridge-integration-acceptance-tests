@@ -23,6 +23,9 @@ object EnquiryRequest {
   private val contactAddress =
     "FLAT 1,22 ST MARY STREET,CATHAYS,CARDIFF,CF10 1AA"
 
+  private val representativeAddress =
+    "129 High Street, London, SW1A 1AA"
+
   private val firstDocumentPointer =
     "https://bstiazstdevfileupload.blob.core.windows.net/bridgefiles/SharePoint API Documents V03 1.pdf"
 
@@ -38,73 +41,103 @@ object EnquiryRequest {
       "meaning" -> "Council Tax Payer"
     )
 
+  // Confirm the representative code and meaning against the Bridge schema.
+  private val representativeCapacity: JsObject =
+    Json.obj(
+      "code"    -> "REP",
+      "meaning" -> ""
+    )
+
   private val emptyRepresentativeCapacity: JsObject =
     Json.obj(
-      "code"    -> JsValueStatic.Null,
-      "meaning" -> JsValueStatic.Null
+      "code"    -> JsNull,
+      "meaning" -> JsNull
+    )
+
+  private val emailContactPreference: JsObject =
+    Json.obj(
+      "email" -> true,
+      "phone" -> false,
+      "post"  -> false
     )
 
   private def communications(
     firstName: String,
     lastName: String,
-    email: String
+    email: String,
+    hasRepresentative: Boolean = false
   ): JsObject =
     Json.obj(
-      "repCapacity"               -> emptyRepresentativeCapacity,
-      "repFirstName"              -> JsValueStatic.Null,
-      "repLastName"               -> JsValueStatic.Null,
-      "repEmail"                  -> JsValueStatic.Null,
-      "repTelephoneNumber"        -> JsValueStatic.Null,
-      "repContactPreference"      -> JsValueStatic.Null,
-      "repContactAddress"         -> JsValueStatic.Null,
+      "repCapacity"               ->
+        (if (hasRepresentative) representativeCapacity
+         else emptyRepresentativeCapacity),
+      "repFirstName"              ->
+        (if (hasRepresentative) JsValueStatic.string("David")
+         else JsNull),
+      "repLastName"               ->
+        (if (hasRepresentative) JsValueStatic.string("Wilson")
+         else JsNull),
+      "repEmail"                  ->
+        (if (hasRepresentative) JsValueStatic.string("david.wilson@test.com")
+         else JsNull),
+      "repTelephoneNumber"        ->
+        (if (hasRepresentative) JsValueStatic.string("07700900123")
+         else JsNull),
+      "repContactPreference"      ->
+        (if (hasRepresentative) emailContactPreference
+         else JsNull),
+      "repContactAddress"         ->
+        (if (hasRepresentative) JsValueStatic.string(representativeAddress)
+         else JsNull),
       "taxPayerCapacity"          -> taxPayerCapacity,
       "taxPayerFirstName"         -> firstName,
       "taxPayerLastName"          -> lastName,
       "taxPayerEmail"             -> email,
       "taxPayerTelephoneNumber"   -> "07700144456",
-      "taxPayerContactPreference" -> Json.obj(
-        "email" -> true,
-        "phone" -> false,
-        "post"  -> false
-      ),
+      "taxPayerContactPreference" -> emailContactPreference,
       "taxPayerContactAddress"    -> contactAddress
     )
 
   private def person(
     firstName: String,
     lastName: String,
-    email: String
+    email: String,
+    hasRepresentative: Boolean = false
   ): JsObject =
     Json.obj(
-      "communications"   -> communications(firstName, lastName, email),
-      "customerCapacity" -> taxPayerCapacity,
+      "communications"   ->
+        communications(firstName, lastName, email, hasRepresentative),
+      "customerCapacity" ->
+        (if (hasRepresentative) representativeCapacity else taxPayerCapacity),
       "taxPayerCapacity" -> taxPayerCapacity
     )
 
-  private val relationship: JsObject =
+  private def relationship(hasRepresentative: Boolean): JsObject =
     Json.obj(
       "manifestation" -> Json.obj(
         "artifact_code" -> "CTB",
         "protodata_ptr" -> protodataPointer
       ),
-      "type"          -> Json.obj(
-        "code"    -> "LIB",
-        "meaning" -> JsValueStatic.Null
-      ),
+      "type"          ->
+        Json.obj(
+          "code"    -> "LIB",
+          "meaning" -> JsNull
+        ),
       "class"         -> Json.obj(
         "code"    -> "CRW",
-        "meaning" -> JsValueStatic.Null
+        "meaning" -> JsNull
       )
     )
 
   private def product(
     firstName: String,
     lastName: String,
-    email: String
+    email: String,
+    hasRepresentative: Boolean = false
   ): JsObject =
     Json.obj(
-      "person"       -> person(firstName, lastName, email),
-      "relationship" -> relationship
+      "person"       -> person(firstName, lastName, email, hasRepresentative),
+      "relationship" -> relationship(hasRepresentative)
     )
 
   private val singleFile: JsArray =
@@ -175,28 +208,6 @@ object EnquiryRequest {
       )
     )
 
-//  private val multipleFiles: JsArray =
-//    Json.arr(
-//      Json.obj(
-//        "node"       ->
-//          "/job/compartments/products/@idx=1.2.1/items/@idx=1.2.1.1/data/capacity/code",
-//        "mime_type"  -> "image/pdf",
-//        "label"      -> "RYCTB Uploaded Document",
-//        "is_pointer" -> true,
-//        "pointer"    -> firstDocumentPointer,
-//        "data"       -> JsValueStatic.Null
-//      ),
-//      Json.obj(
-//        "node"       ->
-//          "job.compartments.products[2].data.manifestations",
-//        "mime_type"  -> "image/pdf",
-//        "label"      -> "RYCTB Uploaded Document",
-//        "is_pointer" -> true,
-//        "pointer"    -> secondDocumentPointer,
-//        "data"       -> JsValueStatic.Null
-//      )
-//    )
-
   private def uniqueStatutoryRef(
     reference: String,
     text: String
@@ -237,16 +248,26 @@ object EnquiryRequest {
     lastName: String,
     email: String,
     premises: JsArray,
-    propositions: Seq[JsObject]
+    propositions: Seq[JsObject],
+    hasRepresentative: Boolean = false
   ): JsValue =
     Json.obj(
       "submissionId"    -> submissionId,
       "submission_date" -> "20261012T000000Z",
       "files"           -> files,
-      "product"         -> product(firstName, lastName, email),
+      "product"         -> product(
+        firstName,
+        lastName,
+        email,
+        hasRepresentative
+      ),
       "premises"        -> premises,
       "proposition"     -> propositions
     )
+
+  // ---------------------------------------------------------
+  // Taxpayer-only journeys
+  // ---------------------------------------------------------
 
   val JOB_10: JsValue =
     request(
@@ -268,7 +289,7 @@ object EnquiryRequest {
         information = Seq(
           uniqueStatutoryRef(
             reference = "I01",
-            text = "{\"question\":\"When did you first become the taxpayer of the property\",\"answer\":\"02/08/2026\"}"
+            text = """{"question":"When did you first become the taxpayer of the property","answer":"02/08/2026"}"""
           )
         )
       ),
@@ -595,7 +616,7 @@ object EnquiryRequest {
         information = Seq(
           uniqueStatutoryRef(
             reference = "I01",
-            text = "{\"question\":\"When did you first become the taxpayer of the property\",\"answer\":\"02/08/2026\"}"
+            text = """{"question":"When did you first become the taxpayer of the property","answer":"02/08/2026"}"""
           )
         )
       ),
@@ -615,6 +636,64 @@ object EnquiryRequest {
       )
     )
 
+  // ---------------------------------------------------------
+  // Representative journeys
+  //
+  // Reuse each taxpayer journey's existing request data.
+  // Only the person and relationship structures are changed.
+  // ---------------------------------------------------------
+
+  private def withRepresentative(json: JsValue): JsValue = {
+    val original = json.as[JsObject]
+
+    val originalProduct =
+      (original \ "product").as[JsObject]
+
+    val originalPerson =
+      (originalProduct \ "person").as[JsObject]
+
+    val originalCommunications =
+      (originalPerson \ "communications").as[JsObject]
+
+    val representativeCommunications =
+      originalCommunications ++ Json.obj(
+        "repCapacity"          -> representativeCapacity,
+        "repFirstName"         -> "David",
+        "repLastName"          -> "Wilson",
+        "repEmail"             -> "david.wilson@test.com",
+        "repTelephoneNumber"   -> "07700900123",
+        "repContactPreference" -> emailContactPreference,
+        "repContactAddress"    -> representativeAddress
+      )
+
+    val representativePerson =
+      originalPerson ++ Json.obj(
+        "communications"   -> representativeCommunications,
+        "customerCapacity" -> representativeCapacity
+      )
+
+    val representativeProduct =
+      originalProduct ++ Json.obj(
+        "person"       -> representativePerson,
+        "relationship" -> relationship(hasRepresentative = true)
+      )
+
+    original ++ Json.obj(
+      "product" -> representativeProduct
+    )
+  }
+
+  val JOB_10_REP: JsValue = withRepresentative(JOB_10)
+  val JOB_09_REP: JsValue = withRepresentative(JOB_09)
+  val JOB_08_REP: JsValue = withRepresentative(JOB_08)
+  val JOB_07_REP: JsValue = withRepresentative(JOB_07)
+  val JOB_06_REP: JsValue = withRepresentative(JOB_06)
+  val JOB_05_REP: JsValue = withRepresentative(JOB_05)
+  val JOB_04_REP: JsValue = withRepresentative(JOB_04)
+  val JOB_03_REP: JsValue = withRepresentative(JOB_03)
+  val JOB_02_REP: JsValue = withRepresentative(JOB_02)
+  val JOB_01_REP: JsValue = withRepresentative(JOB_01)
+
   def get(journeyName: EnquiryJobName): JsValue =
     journeyName match {
       case EnquiryJobName.JOB_10 => JOB_10
@@ -627,12 +706,22 @@ object EnquiryRequest {
       case EnquiryJobName.JOB_03 => JOB_03
       case EnquiryJobName.JOB_02 => JOB_02
       case EnquiryJobName.JOB_01 => JOB_01
+
+      case EnquiryJobName.JOB_10_REP => JOB_10_REP
+      case EnquiryJobName.JOB_09_REP => JOB_09_REP
+      case EnquiryJobName.JOB_08_REP => JOB_08_REP
+      case EnquiryJobName.JOB_07_REP => JOB_07_REP
+      case EnquiryJobName.JOB_06_REP => JOB_06_REP
+      case EnquiryJobName.JOB_05_REP => JOB_05_REP
+      case EnquiryJobName.JOB_04_REP => JOB_04_REP
+      case EnquiryJobName.JOB_03_REP => JOB_03_REP
+      case EnquiryJobName.JOB_02_REP => JOB_02_REP
+      case EnquiryJobName.JOB_01_REP => JOB_01_REP
     }
 
-  /** Provides an explicitly typed JSON null value without requiring an ambiguous `null` conversion in Json.obj.
-    */
   private object JsValueStatic {
-    val Null: JsValue = play.api.libs.json.JsNull
+    def string(value: String): JsValue =
+      play.api.libs.json.JsString(value)
   }
 }
 
@@ -647,3 +736,14 @@ enum EnquiryJobName:
   case JOB_03
   case JOB_02
   case JOB_01
+
+  case JOB_10_REP
+  case JOB_09_REP
+  case JOB_08_REP
+  case JOB_07_REP
+  case JOB_06_REP
+  case JOB_05_REP
+  case JOB_04_REP
+  case JOB_03_REP
+  case JOB_02_REP
+  case JOB_01_REP
